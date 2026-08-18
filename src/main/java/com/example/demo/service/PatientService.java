@@ -23,4 +23,22 @@ public class PatientService {
     public List<Patient> getAllPatients(){
         return patientRepository.findAll();
     }
+
+
+    public Patient updatePatient(long id, Patient patientDetails) {
+        Patient existingPatient = patientRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Güncellenecek hasta bulunamadı! ID: " + id));
+
+        existingPatient.setFirstName(patientDetails.getFirstName());
+        existingPatient.setLastName(patientDetails.getLastName());
+        existingPatient.setSsNo(patientDetails.getSsNo());
+
+
+        return patientRepository.save(existingPatient);
+    }
+
+
+    public void deletePatient(long id) {
+        patientRepository.deleteById(id);
+    }
 }
