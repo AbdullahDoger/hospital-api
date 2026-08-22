@@ -36,7 +36,7 @@ public class DoctorService {
         existingDoctor.setFirstName(doctorDetails.getFirstName());
         existingDoctor.setLastName(doctorDetails.getLastName());
         existingDoctor.setSpecialty(doctorDetails.getSpecialty());
-
+//dh
 
         return doctorRepository.save(existingDoctor);
     }
