@@ -14,9 +14,6 @@ public class Appointment {
 
     @Column(name ="appointment_date",nullable = false)
     private LocalDateTime appointmentDate;
-    //Tarih ve saat bilgisini hatasız ve profesyonelce tutabilen
-    //hazır bir sınıfı (objeyi) çağırıp, kendi randevu tablomuzun içine yerleştiriyoruz.
-    // Postman'den veri gönderirken evrensel standart olan şu formatı kullanacağız: "2026-08-15T14:30:00"
 
     @ManyToOne
     @JoinColumn(name = "doctor_id", nullable = false)
